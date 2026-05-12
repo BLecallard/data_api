@@ -1,0 +1,119 @@
+openapi: 3.0.0
+info:
+  title: Home Automation API
+  description: API for managing home automation collections (storage, silos, plants, requests).
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+paths:
+  /find/{collection}/{uuid}:
+    get:
+      summary: Find Document by UUID
+      description: Retrieve a document from any collection based on a UUID.
+      parameters:
+        - name: collection
+          in: path
+          required: true
+          description: The name of the collection (e.g., storage, silos, plants, requests).
+          schema:
+            type: string
+        - name: uuid
+          in: path
+          required: true
+          description: The UUID of the document to retrieve.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Document found.
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Document not found.
+        '500':
+          description: Internal server error.
+  /storage:
+    get:
+      summary: Get All Documents from Storage
+      description: Retrieve all documents from the `storage` collection.
+      responses:
+        '200':
+          description: List of documents.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '500':
+          description: Internal server error.
+    post:
+      summary: Add Document to Storage
+      description: Add a new document to the `storage` collection.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uuid:
+                  type: string
+                location:
+                  type: string
+                content:
+                  type: string
+              required:
+                - uuid
+                - location
+                - content
+      responses:
+        '201':
+          description: Document added successfully.
+        '500':
+          description: Internal server error.
+  /silos:
+    get:
+      summary: Get All Documents from Silos
+      description: Retrieve all documents from the `silos` collection.
+      responses:
+        '200':
+          description: List of documents.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '500':
+          description: Internal server error.
+    post:
+      summary: Add Document to Silos
+      description: Add a new document to the `silos` collection.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uuid:
+                  type: string
+                content:
+                  type: string
+                weight:
+                  type: number
+                fullness:
+                  type: integer
+              required:
+                - uuid
+                - content
+                - weight
+                - fullness
+      responses:
+        '201':
+          description: Document added successfully.
+        '500':
+          description: Internal server error.

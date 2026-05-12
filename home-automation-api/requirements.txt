@@ -1,0 +1,8 @@
+Flask
+pymongo
+flask-cors
+dnspython
+Werkzeug
+Flask-PyMongo
+python-dotenv
+debugpy
