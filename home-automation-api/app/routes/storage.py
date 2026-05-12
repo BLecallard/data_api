@@ -1,7 +1,23 @@
 from flask import Blueprint, request, jsonify
 from app.models.database import mongo
+from app.helper import generate_id
+from pymongo import ReturnDocument
 
 storage_bp = Blueprint('storage', __name__)
+
+@storage_bp.route('/storage/next_id', methods=['GET'])
+def get_storage_next_id():
+    counter = mongo.db.counters.find_one_and_update(
+    {"name": "storage_counter"},
+    {"$inc": {"seq": 1}},
+    upsert=True,
+    return_document=ReturnDocument.AFTER
+    )
+
+    seq = counter["seq"]
+
+    short_id = generate_id(seq,"B")  #B prefix for Box
+    return jsonify(short_id), 200
 
 @storage_bp.route('/storage', methods=['POST'])
 def add_item():
